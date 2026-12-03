@@ -1,0 +1,71 @@
+text
+Example City University (ECU) - Student Information Handbook
+Admission Requirements
+Applicants for undergraduate programs must have completed HSC or equivalent with a minimum GPA of 3.50 in each of SSC and HSC.
+Applicants for the BSc in CSE must have studied Mathematics and Physics at the higher secondary level.
+International applicants must submit attested academic transcripts and a copy of their passport.
+The last date of application for the Spring 2026 trimester is January 5, 2026.
+The admission test is held at the main campus, Block A, at 10:00 AM.
+Tuition and Fees
+The tuition fee is Tk. 4,500 per credit for all BSc programs.
+The one-time admission fee is Tk. 20,000 and is non-refundable.
+Students may pay the trimester fee in three installments: 40% at registration, 30% before midterm and 30% before final exams.
+A fine of Tk. 500 is charged for late course registration.
+Scholarships and Waivers
+Students with a GPA of 3.90 or above in HSC receive a 50% tuition waiver for the first trimester.
+The Need-Based Scholarship covers up to 100% of tuition for financially challenged students with a minimum CGPA of 3.00.
+Female students from rural districts are eligible for the Women in STEM waiver of 25%.
+To keep a waiver, students must maintain a trimester GPA of at least 3.50.
+Campus Facilities
+The Central Library is open from 8:00 AM to 8:00 PM, Sunday to Thursday, and from 9:00 AM to 2:00 PM on Saturday.
+Students can borrow up to 5 books for 14 days with a valid ID card.
+The cafeteria is on the ground floor of Block B and serves lunch from 12:00 PM to 3:00 PM.
+Free Wi-Fi is available across the campus. Register your device at the IT Help Desk in Room 105.
+The medical center is open during all class hours and offers free first aid.
+Academic Calendar Spring 2026
+1. First day of classes: January 12, 2026
+2. Last day of Course Advising & Registration without fine: January 18, 2026
+3. Last day of Course Advising & Registration with a fine of Tk. 500: January 25, 2026
+4. Midterm examinations: March 2 - March 12, 2026
+5. Final examinations: April 20 - April 30, 2026
+Course Catalog
+Course Code: CSE 1110 Course Title: Introduction to Programming Credits: 1.5
+Contents: Basic programming concepts, variables, loops, functions and arrays in C; debugging and simple problem solving.
+Course Code: CSE 2213 Course Title: Data Structures Credits: 3.0 Prerequisite: CSE 1110
+Contents: Stacks, queues, linked lists, trees, heaps, hash tables, graph representations and algorithm complexity.
+Course Code: CSE 3411 Course Title: Computer Networks Credits: 3.0 Prerequisite: CSE 2213
+Contents: OSI and TCP/IP models, routing algorithms, congestion control, transport layer protocols, network security basics.
+Course Code: EEE 2101 Course Title: Electrical Circuits I Credits: 3.0
+Contents: Ohm's law, Kirchhoff's laws, nodal and mesh analysis, Thevenin and Norton equivalents, transient analysis of RL and RC circuits.
+Course Code: ENG 1011 Course Title: English Composition Credits: 3.0
+Contents: Academic writing, paragraph development, grammar review, essay structure and presentation skills.
+Academic Rules
+A student must maintain a CGPA of at least 2.00 to graduate.
+A student who is absent for more than 30% of classes in a course is not allowed to sit for the final exam in that course.
+The grade F is awarded for scores below 40%. A student may retake a course to improve the grade.
+Course withdrawal is permitted until the end of the eighth week of the trimester.
+Governing Committee
+Name: Prof. Dr. Alice Karim  Designation: Vice Chancellor  Membership Status: Chairman
+Name: Prof. Dr. Bilal Hossain  Designation: Dean - School of Science and Engineering  Membership Status: Member
+Name: Dr. Chaity Sultana  Designation: Head - Dept. of CSE  Membership Status: Member
+Name: Dr. Dilruba Haque  Designation: Head - Dept. of EEE  Membership Status: Member
+Mentor List / Advisor List with Student ID range
+Faculty: Dr. Farhan Ahmed    Initial: FA  Room: 419 (D)  Phone: +880 1000 000001  Email: farhan@cse.ecu.example  Student ID Range(s): 0012520001-0012520100  Student IDs: from 0012520001 to 0012520100
+Faculty: Ms. Gulshan Ara    Initial: GA  Room: 836 (B)  Phone: +880 1000 000002  Email: gulshan@cse.ecu.example  Student ID Range(s): 0012520101-0012520180  Student IDs: from 0012520101 to 0012520180  Student ID Range(s): 0012510001-0012510077  Student IDs: from 0012510001 to 0012510077
+Faculty: Mr. Habib Rana    Initial: HR  Room: 536 (B)  Phone: +880 1000 000003  Email: habib@cse.ecu.example  Student ID Range(s): 0012510078-0012510184  Student IDs: from 0012510078 to 0012510184
+Advisor Name: Prof. Dr. Ishrat Jahan
+Email: ishrat@eee.ecu.example
+Phone: 01000000004
+Student ID Ranges:
+021162001-021162049
+021221038-021221072
+---
+Advisor Name: Dr. Jahid Sarker
+Email: jahid@eee.ecu.example
+Phone: 01000000005
+Student ID Ranges:
+021230001-021230060
+---
+Contact
+For admission queries, email admission@ecu.example or call the Admission Office at +880 1000 000100 (9:00 AM to 5:00 PM, Sunday to Thursday).
+For lost ID cards, visit the Registrar's Office in Block A, Room 12, and pay a replacement fee of Tk. 300.

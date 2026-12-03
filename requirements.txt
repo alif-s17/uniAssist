@@ -1,0 +1,5 @@
+# Core (enough for keyword search + the web UI; runs on very low-end machines)
+rank-bm25>=0.2.2
+numpy>=1.24
+flask>=3.0
+requests>=2.31

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UniAssist</title>
+<style>
+  :root { --bg:#f6f7fb; --card:#fff; --text:#1c2033; --dim:#667; --accent:#4f46e5; --bot:#eef0ff; --user:#4f46e5; --border:#dde1ee; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f1220; --card:#181c30; --text:#e8eaf6; --dim:#9aa; --accent:#818cf8; --bot:#222747; --user:#4f46e5; --border:#2a3050; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width:760px; margin:0 auto; padding:16px; display:flex; flex-direction:column; height:100vh; }
+  h1 { font-size:1.25rem; margin:4px 0 2px; }
+  .sub { color:var(--dim); font-size:.85rem; margin-bottom:10px; }
+  #log { flex:1; overflow-y:auto; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px; }
+  .msg { max-width:85%; padding:8px 12px; margin:8px 0; border-radius:12px; white-space:pre-wrap; word-wrap:break-word; }
+  .user { background:var(--user); color:#fff; margin-left:auto; }
+  .bot { background:var(--bot); }
+  .meta { font-size:.72rem; color:var(--dim); margin-top:4px; }
+  details { margin-top:6px; font-size:.8rem; color:var(--dim); }
+  details pre { white-space:pre-wrap; margin:4px 0; padding:6px; border:1px solid var(--border); border-radius:6px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+  .chip { border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:999px; padding:4px 12px; cursor:pointer; font-size:.85rem; }
+  .chip:hover { border-color:var(--accent); }
+  form { display:flex; gap:8px; margin-top:10px; }
+  input { flex:1; padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:1rem; }
+  input:focus { outline:2px solid var(--accent); }
+  button.send { padding:10px 18px; border:0; border-radius:10px; background:var(--accent); color:#fff; font-size:1rem; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:wait; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🎓 UniAssist</h1>
+  <div class="sub" id="status">Local, offline-first university assistant</div>
+  <div id="log" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <form id="form">
+    <input id="q" autocomplete="off" maxlength="500" placeholder="Ask a question, or type a student ID…" autofocus>
+    <button class="send" id="send" type="submit">Send</button>
+  </form>
+</main>
+<script>
+const log = document.getElementById("log"), form = document.getElementById("form"),
+      q = document.getElementById("q"), send = document.getElementById("send");
+
+function add(role, text, extra) {
+  const d = document.createElement("div");
+  d.className = "msg " + role;
+  d.textContent = text;
+  if (extra) {
+    const m = document.createElement("div"); m.className = "meta"; m.textContent = extra.route; d.appendChild(m);
+    if (extra.sources && extra.sources.length) {
+      const det = document.createElement("details");
+      const sum = document.createElement("summary"); sum.textContent = "Sources (" + extra.sources.length + ")";
+      det.appendChild(sum);
+      extra.sources.forEach(s => { const p = document.createElement("pre"); p.textContent = s; det.appendChild(p); });
+      d.appendChild(det);
+    }
+  }
+  log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+}
+
+async function ask(text) {
+  add("user", text); send.disabled = true;
+  const pending = add("bot", "…");
+  try {
+    const r = await fetch("/api/ask", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({question:text}) });
+    const j = await r.json();
+    pending.remove();
+    add("bot", r.ok ? j.answer : (j.error || "Error"), r.ok ? j : null);
+  } catch (e) { pending.remove(); add("bot", "Could not reach the server."); }
+  send.disabled = false; q.focus();
+}
+
+form.addEventListener("submit", e => { e.preventDefault(); const t = q.value.trim(); if (t) { q.value = ""; ask(t); } });
+
+["What are the admission requirements?", "Tuition fee and scholarships", "Library opening hours", "Who is my advisor? (type your student ID)"].forEach(t => {
+  const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = t;
+  b.onclick = () => { q.value = t.includes("advisor") ? "" : t; if (!t.includes("advisor")) form.requestSubmit(); else q.placeholder = "Type your student ID, e.g. 0012520050"; q.focus(); };
+  document.getElementById("chips").appendChild(b);
+});
+
+fetch("/api/health").then(r => r.json()).then(h => {
+  document.getElementById("status").textContent =
+    h.chunks + " chunks · " + (h.dense_retrieval ? "hybrid search" : "keyword search") + " · " + (h.llm ? "LLM: " + h.llm : "extractive answers (no LLM)");
+}).catch(() => {});
+add("bot", "Hi! Ask me about admissions, fees, courses, or enter a student ID to find the assigned advisor/mentor.");
+</script>
+</body>
+</html>

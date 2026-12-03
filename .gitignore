@@ -1,0 +1,24 @@
+﻿# private / large data -- never commit the real corpus or the built index
+data/corpus.txt
+data/*.private.*
+index/
+*.npy
+
+# eval (real data / generated reports)
+eval/questions_real.json
+eval/reports/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
