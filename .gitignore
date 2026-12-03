@@ -22,3 +22,7 @@ dist/
 .vscode/
 .idea/
 .DS_Store
+
+# private context / frontend guides -- keep local only
+uniassist-ai-context/
+uniassist-frontend-guide/
